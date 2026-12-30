@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Train Reservation System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: navy;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: black;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        footer {
+            background-color: navy;
+            color: white;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Online Train Reservation System</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+        <a href="#booking">Booking</a>
+        <a href="#pnr">PNR Status</a>
+        <a href="#admin">Admin</a>
+    </nav>
+
+    <section id="home">
+        <h2>Welcome to Railway Reservation</h2>
+        <p>Book your train tickets easily and safely.</p>
+    </section>
+
+    <section id="login">
+        <h2>Passenger Login</h2>
+        <input type="text" placeholder="Username"><br>
+        <input type="password" placeholder="Password"><br>
+        <button>Login</button>
+        <p><a href="#">Forgot Password?</a></p>
+    </section>
+
+    <section id="register">
+        <h2>Passenger Registration</h2>
+        <input type="text" placeholder="Passenger Name"><br>
+        <input type="email" placeholder="Email"><br>
+        <input type="password" placeholder="Password"><br>
+        <input type="tel" placeholder="Mobile Number"><br>
+        <button>Register</button>
+    </section>
+
+    <section id="booking">
+        <h2>Train Ticket Booking</h2>
+
+        <input type="text" placeholder="Origin Station">
+        <input type="text" placeholder="Destination Station"><br>
+
+        <label>Journey Date:</label>
+        <input type="date"><br>
+
+        <select>
+            <option>Select Class</option>
+            <option>AC First Class</option>
+            <option>AC 2 Tier</option>
+            <option>AC 3 Tier</option>
+            <option>Sleeper</option>
+            <option>General</option>
+        </select><br>
+
+        <button>Search Train</button>
+
+        <h3>Available Trains</h3>
+        <p>1. Express Train - Chennai to Bangalore</p>
+        <p>2. Superfast Express - Chennai to Hyderabad</p>
+        <p>3. Passenger Train - Chennai to Madurai</p>
+
+        <h3>Passenger Details</h3>
+        <input type="text" placeholder="Passenger Name"><br>
+        <input type="number" placeholder="Age"><br>
+        <select>
+            <option>Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select><br>
+
+        <h3>Payment</h3>
+        <select>
+            <option>Select Payment Mode</option>
+            <option>Online Payment</option>
+            <option>Offline Payment</option>
+        </select><br>
+
+        <button>Book Ticket</button>
+    </section>
+
+    <section id="pnr">
+        <h2>Check PNR Status</h2>
+        <input type="text" placeholder="Enter PNR Number"><br>
+        <button>Check Status</button>
+
+        <p>Ticket Status: Confirmed / RAC / Waiting List</p>
+    </section>
+
+    <section>
+        <h2>Cancel Ticket</h2>
+        <input type="text" placeholder="Enter PNR Number"><br>
+        <button>Cancel Ticket</button>
+        <p>Refund will be processed according to railway rules.</p>
+    </section>
+
+    <section>
+        <h2>Booking History</h2>
+        <p>View your previous train reservations.</p>
+        <button>View History</button>
+        <button>Print Ticket</button>
+    </section>
+
+    <section id="admin">
+        <h2>Admin Dashboard</h2>
+
+        <button>Add Train</button>
+        <button>Update Train</button>
+        <button>Delete Train</button>
+        <button>Manage Users</button>
+        <button>Manage Seats</button>
+        <button>View Payments</button>
+        <button>Manage Refunds</button>
+        <button>Generate Reports</button>
+    </section>
+
+    <footer>
+        <p>© 2026 Online Train Reservation System</p>
+    </footer>
+
+</body>
+</html>

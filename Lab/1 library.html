@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: navy;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: black;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        footer {
+            background-color: navy;
+            color: white;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Library Management System</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+        <a href="#books">Books</a>
+        <a href="#admin">Admin</a>
+        <a href="#student">Student</a>
+    </nav>
+
+    <section id="home">
+        <h2>Welcome to Our Library</h2>
+        <p>Search, borrow and manage your favourite books.</p>
+    </section>
+
+    <section id="login">
+        <h2>User Login</h2>
+        <input type="text" placeholder="Username"><br>
+        <input type="password" placeholder="Password"><br>
+        <button>Login</button>
+    </section>
+
+    <section id="register">
+        <h2>Student Registration</h2>
+        <input type="text" placeholder="Student Name"><br>
+        <input type="email" placeholder="Email"><br>
+        <input type="password" placeholder="Password"><br>
+        <button>Register</button>
+    </section>
+
+    <section id="books">
+        <h2>Search Books</h2>
+        <input type="text" placeholder="Enter Book Name">
+        <button>Search</button>
+
+        <h3>Available Books</h3>
+        <p>1. Python Programming</p>
+        <p>2. Java Programming</p>
+        <p>3. Data Structures</p>
+    </section>
+
+    <section id="admin">
+        <h2>Librarian Admin</h2>
+        <button>Add Book</button>
+        <button>Update Book</button>
+        <button>Delete Book</button>
+        <button>Issue Book</button>
+        <button>Return Book</button>
+        <button>Calculate Fine</button>
+
+        <h3>Manage Study Materials</h3>
+        <input type="text" placeholder="Academic Year">
+        <input type="text" placeholder="Semester"><br>
+        <input type="text" placeholder="Material Name"><br>
+        <button>Upload Material</button>
+        <button>View Material</button>
+    </section>
+
+    <section id="student">
+        <h2>Student Dashboard</h2>
+
+        <h3>My Borrow History</h3>
+        <p>Issue Date: 01-01-2027</p>
+        <p>Expected Return Date: 10-01-2027</p>
+
+        <h3>Check Fine</h3>
+        <p>Fine Amount: ₹0</p>
+
+        <h3>Search Study Materials</h3>
+        <select>
+            <option>Select Year</option>
+            <option>First Year</option>
+            <option>Second Year</option>
+            <option>Third Year</option>
+            <option>Fourth Year</option>
+        </select>
+
+        <select>
+            <option>Select Semester</option>
+            <option>Semester 1</option>
+            <option>Semester 2</option>
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+        </select><br>
+
+        <button>Search Material</button>
+        <button>Download Material</button>
+    </section>
+
+    <section>
+        <h2>Contact Us</h2>
+        <input type="text" placeholder="Your Name"><br>
+        <input type="email" placeholder="Your Email"><br>
+        <textarea placeholder="Enter Message"></textarea><br>
+        <button>Submit</button>
+    </section>
+
+    <footer>
+        <p>© 2026 Library Management System</p>
+    </footer>
+
+</body>
+</html>

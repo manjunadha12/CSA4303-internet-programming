@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Flight Reservation System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: navy;
+            color: white;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: black;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        section {
+            background-color: white;
+            margin: 20px;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        footer {
+            background-color: navy;
+            color: white;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Online Flight Reservation System</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+        <a href="#search">Search Flight</a>
+        <a href="#ticket">My Ticket</a>
+        <a href="#admin">Admin</a>
+    </nav>
+
+    <section id="home">
+        <h2>Welcome to Flight Booking</h2>
+        <p>Book your flight tickets easily and safely.</p>
+    </section>
+
+    <section id="login">
+        <h2>User / Admin Login</h2>
+        <input type="text" placeholder="Username"><br>
+        <input type="password" placeholder="Password"><br>
+        <button>Login</button>
+        <p><a href="#">Forgot Password?</a></p>
+    </section>
+
+    <section id="register">
+        <h2>Customer Registration</h2>
+        <input type="text" placeholder="Full Name"><br>
+        <input type="email" placeholder="Email"><br>
+        <input type="password" placeholder="Password"><br>
+        <input type="tel" placeholder="Mobile Number"><br>
+        <button>Register</button>
+    </section>
+
+    <section id="search">
+        <h2>Search Flights</h2>
+
+        <input type="text" placeholder="From">
+        <input type="text" placeholder="Destination"><br>
+
+        <label>Travel Date:</label>
+        <input type="date"><br>
+
+        <select>
+            <option>Select Class</option>
+            <option>Economy</option>
+            <option>Business</option>
+            <option>First Class</option>
+        </select><br>
+
+        <button>Search Flight</button>
+
+        <h3>Available Flights</h3>
+        <p>1. Air India - Chennai to Delhi - ₹5000</p>
+        <p>2. IndiGo - Chennai to Mumbai - ₹4500</p>
+        <p>3. SpiceJet - Chennai to Bangalore - ₹3000</p>
+    </section>
+
+    <section id="booking">
+        <h2>Book Ticket</h2>
+
+        <input type="text" placeholder="Passenger Name"><br>
+        <input type="number" placeholder="Age"><br>
+        <input type="text" placeholder="Flight Number"><br>
+
+        <select>
+            <option>Select Seat</option>
+            <option>1A</option>
+            <option>2A</option>
+            <option>3A</option>
+        </select><br>
+
+        <button>Confirm Booking</button>
+    </section>
+
+    <section>
+        <h2>Ticket Payment</h2>
+        <input type="text" placeholder="Booking ID"><br>
+        <select>
+            <option>Select Payment Method</option>
+            <option>UPI</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+        </select><br>
+        <button>Pay Now</button>
+    </section>
+
+    <section id="ticket">
+        <h2>My Ticket</h2>
+        <input type="text" placeholder="Enter Booking ID"><br>
+        <button>View Booking Status</button>
+        <button>Print Ticket</button>
+    </section>
+
+    <section>
+        <h2>Cancel Ticket</h2>
+        <input type="text" placeholder="Enter Booking ID"><br>
+        <button>Cancel Ticket</button>
+    </section>
+
+    <section>
+        <h2>Customer Feedback</h2>
+        <textarea placeholder="Enter your feedback"></textarea><br>
+        <button>Submit</button>
+    </section>
+
+    <section id="admin">
+        <h2>Admin Dashboard</h2>
+
+        <button>Add Flight</button>
+        <button>Update Flight</button>
+        <button>Delete Flight</button>
+        <button>Manage Users</button>
+        <button>Manage Seats</button>
+        <button>View Bookings</button>
+        <button>Generate Report</button>
+    </section>
+
+    <footer>
+        <p>© 2026 Online Flight Reservation System</p>
+    </footer>
+
+</body>
+</html>

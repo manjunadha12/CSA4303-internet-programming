@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Booking</title>
+  <style>
+    body { font-family: Arial; margin: 15px; background: #fff; color: #000; }
+    .sec { display: none; margin-top: 15px; }
+    .active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { border: 1px solid #000; padding: 6px; text-align: left; }
+    button { margin: 2px; padding: 5px 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h2>Grand Stay Hotel</h2>
+<button onclick="show('home')">Home & Availability</button>
+<button onclick="show('info')">Hotel Info & Policies</button>
+<button onclick="show('user')">User Dashboard</button>
+<button onclick="show('admin')">Admin Panel</button>
+<hr>
+
+<!-- 1. HOME & AVAILABILITY (Req 2, 6) -->
+<div id="home" class="sec active">
+  <h3>Check Availability & Book</h3>
+  Date: <input type="date" id="sDate" onchange="renderHome()">
+  <table>
+    <tr><th>Room Type</th><th>Price</th><th>Available</th><th>Action</th></tr>
+    <tbody id="homeRooms"></tbody>
+  </table>
+</div>
+
+<!-- 2. STATIC PAGES (Req 11) -->
+<div id="info" class="sec">
+  <h3>Hotel Info & Policies</h3>
+  <div id="infoContent"></div>
+</div>
+
+<!-- 3. USER PANEL (Req 1, 3, 4, 5) -->
+<div id="user" class="sec">
+  <div id="userAuth">
+    <h3>User Login / Register</h3>
+    <input id="uEmail" placeholder="Email">
+    <input id="uPass" type="password" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+    <button onclick="regUser()">Register</button>
+  </div>
+  <div id="userDash" style="display:none">
+    <h3>Welcome, <span id="uName"></span>
+      <button onclick="editProfile()">Edit Profile</button>
+      <button onclick="curUser=null; renderUser()">Logout</button>
+    </h3>
+    <h4>Booking History (Change/Cancel allowed 3+ days before arrival)</h4>
+    <table>
+      <tr><th>Room</th><th>Date</th><th>Nights</th><th>Status</th><th>Action</th></tr>
+      <tbody id="uBookings"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- 4. ADMIN PANEL (Req 7, 8, 9, 10) -->
+<div id="admin" class="sec">
+  <div id="adminAuth">
+    <h3>Admin Login (admin / admin123)</h3>
+    <input id="aUser" placeholder="Username">
+    <input id="aPass" type="password" placeholder="Password">
+    <button onclick="loginAdmin()">Login</button>
+  </div>
+  <div id="adminDash" style="display:none">
+    <h3>Admin Panel <button onclick="isAdmin=false; renderAdmin()">Logout</button></h3>
+    <h4>1. Manage 4 Room Types</h4>
+    <table>
+      <tr><th>Room</th><th>Price</th><th>Qty</th><th>Action</th></tr>
+      <tbody id="aRooms"></tbody>
+    </table>
+    <h4>2. Manage All Bookings</h4>
+    <table>
+      <tr><th>User</th><th>Room</th><th>Date</th><th>Nights</th><th>Status</th><th>Action</th></tr>
+      <tbody id="aBookings"></tbody>
+    </table>
+    <h4>3. Edit Static Pages</h4>
+    <select id="pKey" onchange="loadPage()">
+      <option value="rooms">Room Info</option>
+      <option value="about">About Us</option>
+      <option value="contact">Contact Us</option>
+      <option value="qa">Customer Q&A</option>
+      <option value="travel">Local Travel & Shipping</option>
+      <option value="privacy">Privacy Policy</option>
+    </select><br>
+    <textarea id="pText" rows="3" style="width:100%; margin:5px 0"></textarea>
+    <button onclick="savePage()">Save Page</button>
+  </div>
+</div>
+
+<script>
+let rooms = [
+  { type: "Standard", price: 2000, qty: 10 },
+  { type: "Deluxe", price: 3500, qty: 8 },
+  { type: "Executive Suite", price: 5500, qty: 5 },
+  { type: "Family Room", price: 4500, qty: 6 }
+];
+let pages = {
+  rooms: "Standard, Deluxe, Executive Suite, and Family Rooms with Wi-Fi & AC.",
+  about: "Grand Stay Hotel offers comfortable stays at affordable prices.",
+  contact: "Phone: 9876543210 | Email: support@grandstay.com",
+  qa: "Q: Check-in time? A: 12 PM. Q: Cancel policy? A: 3 days prior.",
+  travel: "Airport 20 mins away. Cab and luggage shipping available.",
+  privacy: "Your personal and payment data is kept strictly confidential."
+};
+let users = [{ name: "Demo User", email: "user@test.com", pass: "123" }];
+let bookings = [], curUser = null, isAdmin = false;
+
+function show(id) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  renderHome(); renderInfo(); renderUser(); renderAdmin();
+}
+
+function getAvail(rType, date) {
+  let r = rooms.find(x => x.type === rType);
+  let used = date ? bookings.filter(b => b.room === rType && b.date === date && b.status === "Booked").length : 0;
+  return r.qty - used;
+}
+
+function renderHome() {
+  let d = document.getElementById('sDate').value;
+  document.getElementById('homeRooms').innerHTML = rooms.map(r => {
+    let av = getAvail(r.type, d);
+    return `<tr><td>${r.type}</td><td>₹${r.price}</td><td>${av}</td>
+      <td><button ${av<=0?'disabled':''} onclick="bookRoom('${r.type}')">Book</button></td></tr>`;
+  }).join('');
+}
+
+function bookRoom(rType) {
+  if (!curUser) return alert("Please login in User Dashboard first.");
+  let date = document.getElementById('sDate').value || prompt("Arrival Date (YYYY-MM-DD):");
+  let nights = prompt("Number of nights:", "1");
+  if (!date || !nights || getAvail(rType, date) <= 0) return alert("Invalid date or no rooms available.");
+  bookings.push({ user: curUser.email, room: rType, date, nights, status: "Booked" });
+  alert("Payment Successful! Booking Confirmed.");
+  renderHome();
+}
+
+function renderInfo() {
+  document.getElementById('infoContent').innerHTML = Object.entries(pages)
+    .map(([k, v]) => `<p><b>${k.toUpperCase()}:</b> ${v}</p>`).join('');
+}
+
+function regUser() {
+  let email = uEmail.value, pass = uPass.value, name = prompt("Enter Full Name:");
+  if (!email || !pass || !name) return alert("Fill all fields.");
+  users.push({ name, email, pass });
+  alert("Registered! Now click Login.");
+}
+
+function loginUser() {
+  curUser = users.find(u => u.email === uEmail.value && u.pass === uPass.value);
+  if (!curUser) return alert("Invalid credentials.");
+  renderUser();
+}
+
+function editProfile() {
+  curUser.name = prompt("New Name:", curUser.name) || curUser.name;
+  renderUser();
+}
+
+function canModify(date) {
+  return (new Date(date) - new Date()) / (1000 * 60 * 60 * 24) >= 3;
+}
+
+function renderUser() {
+  userAuth.style.display = curUser ? "none" : "block";
+  userDash.style.display = curUser ? "block" : "none";
+  if (!curUser) return;
+  uName.innerText = curUser.name;
+  uBookings.innerHTML = bookings.map((b, i) => b.user !== curUser.email ? '' : `
+    <tr><td>${b.room}</td><td>${b.date}</td><td>${b.nights}</td><td>${b.status}</td>
+    <td>${b.status==="Booked" && canModify(b.date) ?
+      `<button onclick="editB(${i})">Change</button><button onclick="cancelB(${i})">Cancel</button>` : 'Locked'}</td></tr>`
+  ).join('');
+}
+
+function editB(i) {
+  bookings[i].date = prompt("New Date (YYYY-MM-DD):", bookings[i].date) || bookings[i].date;
+  bookings[i].nights = prompt("New Nights:", bookings[i].nights) || bookings[i].nights;
+  renderUser(); renderAdmin();
+}
+
+function cancelB(i) {
+  bookings[i].status = "Cancelled";
+  renderUser(); renderAdmin();
+}
+
+function loginAdmin() {
+  if (aUser.value === "admin" && aPass.value === "admin123") { isAdmin = true; renderAdmin(); }
+  else alert("Wrong admin login.");
+}
+
+function renderAdmin() {
+  adminAuth.style.display = isAdmin ? "none" : "block";
+  adminDash.style.display = isAdmin ? "block" : "none";
+  if (!isAdmin) return;
+  aRooms.innerHTML = rooms.map((r, i) => `
+    <tr><td>${r.type}</td><td>₹${r.price}</td><td>${r.qty}</td>
+    <td><button onclick="editRoom(${i})">Edit</button></td></tr>`).join('');
+  aBookings.innerHTML = bookings.map((b, i) => `
+    <tr><td>${b.user}</td><td>${b.room}</td><td>${b.date}</td><td>${b.nights}</td><td>${b.status}</td>
+    <td><button onclick="editB(${i})">Edit</button><button onclick="cancelB(${i})">Cancel</button></td></tr>`).join('');
+  loadPage();
+}
+
+function editRoom(i) {
+  rooms[i].price = +prompt("New Price:", rooms[i].price) || rooms[i].price;
+  rooms[i].qty = +prompt("New Quantity:", rooms[i].qty) || rooms[i].qty;
+  renderAdmin();
+}
+
+function loadPage() { pText.value = pages[pKey.value]; }
+function savePage() { pages[pKey.value] = pText.value; alert("Page updated!"); renderInfo(); }
+
+renderHome(); renderInfo();
+</script>
+</body>
+</html>
